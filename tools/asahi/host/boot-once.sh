@@ -4,13 +4,13 @@
 # line, and the next boot (that one only) set to it. The default entry is not touched: a boot after that one, or after
 # one that failed, is the usual one again. "remove" takes the entry away.
 #
-# cma=6G@0x10180000000: Linux keeps all of its memory, and 6 GiB of it from 0x10180000000 are an area only movable
+# cma=6G@0x880000000: Linux keeps all of its memory, and 6 GiB of it from 0x880000000 are an area only movable
 # pages go to, which fki.ko takes when it loads (run.sh's reserve_mb). mem=6G instead (ARGS="mem=6G nokaslr") takes
 # the memory away from Linux, and with it the pages at the top of RAM the GPU driver needs ("ttb at 0x103fff78000 is
 # not mapped", no render node). nokaslr: the kernel stays where the boot loader put it, and Linux's own tables stay
 # out of the hosted kernel's address window. The addresses are a 16 GB M1 Pro's (README.md, "On the host").
 set -euo pipefail
-ARGS=${ARGS:-cma=6G@0x10180000000 nokaslr}
+ARGS=${ARGS:-cma=6G@0x880000000 nokaslr}
 E=/boot/loader/entries
 [ "$(id -u)" = 0 ] || { echo "as root: sudo bash $0" >&2; exit 1; }
 if [ "${1:-}" = remove ]; then

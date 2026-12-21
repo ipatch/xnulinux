@@ -9,7 +9,7 @@
 #   GPU=auto   the GPU bridge: drm/xnudrmd on the host's render node (off: the hosted system renders on its CPUs)
 #   FB_MS (33) how often the screen is written to /dev/shm/xnu-fb.raw, for view.sh
 # The hosted system's memory, by what this boot's command line has (boot-once.sh):
-#   cma=6G@0x10180000000  fki.ko takes RESERVE_MB (5888) of that area when it loads; the Mac's GPU driver stays up
+#   cma=6G@0x880000000  fki.ko takes RESERVE_MB (5888) of that area when it loads; the Mac's GPU driver stays up
 #   mem=6G                the stretch of RAM Linux left out, as fki's carve-out; the Mac's GPU driver does not come up
 #   neither               2 GiB asked of Linux in one piece, which a desktop that has run for a while does not have
 set -euo pipefail
@@ -33,7 +33,7 @@ rm -f "$H/run/keystore.bin"; truncate -s 1M "$H/run/keystore.bin"
 chown -R "${SUDO_UID:-0}:${SUDO_GID:-0}" "$H/run"
 
 CARVE=
-if grep -q 'cma=6G@0x10180000000' /proc/cmdline; then
+if grep -q 'cma=6G@0x880000000' /proc/cmdline; then
   # fki.ko takes the area when it loads: 5888 of its 6144 MiB, the rest stays the drivers' (DMA)
   RESERVE_MB=${RESERVE_MB:-5888}
   RAM_MB=${RAM_MB:-$((RESERVE_MB - 32 - 132))}	# up to 32 MiB to the first block boundary, then the image and the boot data
